@@ -1,0 +1,39 @@
+{% load allauth_bulma %}
+{% with form=attrs.form %}
+    {% if form.non_field_errors %}
+        <div class="message is-danger" role="alert">
+            <div class="message-body">{{ form.non_field_errors }}</div>
+        </div>
+    {% endif %}
+    {% for field in form.hidden_fields %}{{ field.errors }}{{ field }}{% endfor %}
+    {% for field in form.visible_fields %}
+        {% with kind=field|kind %}
+            {% if kind == "choices" %}
+                <fieldset class="aa-choices"{% if field.help_text %} aria-describedby="{{ field.auto_id }}_helptext"{% endif %}>
+                    <legend class="label">{{ field.label }}</legend>
+                    {% for choice in field %}
+                        <label class="checkbox aa-choice" for="{{ choice.id_for_label }}">
+                            {% include "allauth_bulma/choice.html" %}
+                            <span>{{ choice.choice_label }}</span>
+                        </label>
+                    {% endfor %}
+                    {% include "allauth_bulma/notes.html" %}
+                </fieldset>
+            {% elif kind == "checkbox" %}
+                <label class="checkbox aa-choice" for="{{ field.id_for_label }}">
+                    {{ field|styled }}
+                    <span>{{ field.label }}</span>
+                </label>
+                {% include "allauth_bulma/notes.html" %}
+            {% else %}
+                <div class="field">
+                    <label class="label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    <div class="control">
+                        {% if kind == "select" %}<div class="select is-fullwidth{% if field.errors %} is-danger{% endif %}">{{ field|styled }}</div>{% else %}{{ field|styled }}{% endif %}
+                    </div>
+                    {% include "allauth_bulma/notes.html" %}
+                </div>
+            {% endif %}
+        {% endwith %}
+    {% endfor %}
+{% endwith %}

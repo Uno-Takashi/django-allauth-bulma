@@ -1,0 +1,9 @@
+{% load allauth_bulma %}
+{% menu "manage" as entries %}
+<nav class="menu aa-nav">
+    <ul class="menu-list">
+    {% for entry in entries %}
+        <li><a href="{{ entry.url }}"{% if entry.is_current %} class="is-active" aria-current="page"{% endif %}>{{ entry.label }}</a></li>
+    {% endfor %}
+    </ul>
+</nav>
