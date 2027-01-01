@@ -48,3 +48,7 @@
         flex-wrap: wrap;
     }
 }
+:is(.input, .textarea)::placeholder {
+    color: var(--aa-muted);
+    opacity: 1;
+}
