@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.woff2 binary
+
+# Built by frontend/build.mjs.
+src/allauth_bulma/static/allauth_bulma/css/*.css linguist-generated -diff
+src/allauth_bulma/_icons.py linguist-generated -diff
+frontend/package-lock.json linguist-generated
+uv.lock linguist-generated
