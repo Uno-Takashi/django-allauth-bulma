@@ -14,6 +14,7 @@ Some colours differ from Bulma, because text needs a contrast of 4.5 to be read 
 
 - Quiet text is a little darker than Bulma's weakest, and lighter in dark mode.
 - The entry of the current page in the menu keeps its colour while the mouse is on it.
+- So are hints in empty fields.
 
 Tested are the engines of Chrome, Firefox and Safari in their current versions on Linux. The stylesheets use
 `color-mix()`, `:has()` and cascade layers, which browsers have since December 2023.
