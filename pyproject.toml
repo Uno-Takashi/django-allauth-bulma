@@ -38,7 +38,7 @@ classifiers = [
 
 [project.urls]
 Documentation = "https://github.com/Uno-Takashi/django-allauth-bulma/tree/main/docs"
-Preview = "https://uno-takashi.github.io/django-allauth-bulma/"
+Preview = "https://django-allauth-bulma.u-not.app/"
 Changelog = "https://github.com/Uno-Takashi/django-allauth-bulma/blob/main/CHANGELOG.md"
 Source = "https://github.com/Uno-Takashi/django-allauth-bulma"
 Issues = "https://github.com/Uno-Takashi/django-allauth-bulma/issues"
